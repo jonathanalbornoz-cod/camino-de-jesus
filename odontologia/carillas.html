@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carillas cerámicas | Odontología Ciudad Jardín</title>
+<meta name="description" content="Conoce cómo funcionan las carillas cerámicas, cuánto duran, si duelen y cómo es el proceso. Agenda tu valoración por WhatsApp en Odontología Ciudad Jardín.">
+<link rel="icon" href="imagenes/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Paleta tomada de odontologiaciudadjardin.com */
+:root{
+  --primary:#003366; --primary-light:#00457a; --primary-dark:#001a33;
+  --accent:#00A8E8; --text:#12344d; --muted:#5a6b7e;
+  --bg:#f8fbff; --soft:#f0f6fc; --line:#e0e7f0; --white:#ffffff;
+  --shadow:0 20px 50px rgba(0,51,102,.15); --radius:24px;
+  --font:"Montserrat",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);color:var(--text);background:var(--bg);line-height:1.65;font-size:17px;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+section{padding:88px 0}
+h1,h2,h3{font-weight:700;line-height:1.15;letter-spacing:-.02em;color:var(--primary)}
+h1{font-size:clamp(2.1rem,5vw,3.4rem)}
+h2{font-size:clamp(1.7rem,3.6vw,2.3rem);margin-bottom:16px}
+h3{font-size:1.15rem;margin-bottom:6px}
+p{max-width:62ch;color:var(--muted)}
+.lead{font-size:1.1rem}
+.eyebrow{display:inline-block;font-size:.8rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--primary);color:#fff;text-decoration:none;font-weight:600;padding:16px 30px;border-radius:50px;transition:background .3s,transform .3s}
+.btn:hover{background:var(--primary-light);transform:translateY(-2px)}
+.btn svg{width:22px;height:22px;fill:currentColor;flex:none}
+.btn.light{background:#fff;color:var(--primary)}
+.btn.light:hover{background:var(--soft)}
+.note{font-size:.9rem;margin-top:14px}
+
+/* Header */
+header{padding:16px 0;border-bottom:1px solid var(--line);background:rgba(255,255,255,.97)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;color:var(--primary);text-decoration:none;font-size:1.05rem}
+.brand img{width:44px;height:44px}
+.head-link{font-weight:600;color:var(--primary);text-decoration:none;font-size:.92rem}
+.head-link:hover{color:var(--accent)}
+
+/* Hero */
+.hero{padding:72px 0 84px;background:linear-gradient(180deg,#fff 0%,var(--soft) 100%)}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.hero h1{margin-bottom:22px}
+.hero .lead{margin-bottom:32px}
+.facts{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:34px;padding-top:24px;border-top:1px solid var(--line);font-size:.92rem;color:var(--muted)}
+.facts strong{display:block;color:var(--primary);font-weight:600}
+.photo{position:relative;margin:0}
+.photo img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--radius);box-shadow:var(--shadow)}
+.photo figcaption{position:absolute;left:18px;bottom:18px;background:rgba(255,255,255,.95);color:var(--primary);font-weight:600;font-size:.88rem;padding:10px 16px;border-radius:50px;box-shadow:0 10px 30px rgba(0,51,102,.12)}
+.photo figcaption::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-right:8px;vertical-align:middle}
+
+/* Secciones */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.checks{list-style:none;display:grid;gap:14px;margin-top:14px}
+.checks li{display:flex;gap:12px;color:var(--muted)}
+.checks li::before{content:"";flex:none;width:20px;height:20px;margin-top:4px;border-radius:50%;background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-6.5' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat}
+.checks strong{color:var(--text);font-weight:600}
+.case{margin:32px 0 0;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:0 10px 30px rgba(0,51,102,.08)}
+.case img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.case figcaption{padding:14px 18px;font-size:.88rem;color:var(--muted)}
+.alt{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+.steps{list-style:none;counter-reset:s;margin-top:40px;display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.steps li{counter-increment:s;border-top:3px solid var(--accent);padding-top:18px}
+.steps li::before{content:"Cita " counter(s);font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:10px}
+.steps p{font-size:.95rem}
+.steps-note{margin-top:32px;padding:18px 22px;background:var(--soft);border-left:4px solid var(--accent);border-radius:0 12px 12px 0;max-width:none;font-size:.95rem}
+
+/* FAQ */
+.faq{margin-top:36px;max-width:800px}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:22px 40px 22px 0;font-weight:600;font-size:1.02rem;color:var(--primary);position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:6px;top:50%;transform:translateY(-50%);font-size:1.6rem;font-weight:400;color:var(--accent);transition:transform .2s}
+details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+details p{padding:0 0 24px;max-width:66ch}
+
+/* CTA final */
+.cta{background:linear-gradient(135deg,var(--primary) 0%,var(--primary-dark) 100%);color:#fff;text-align:center}
+.cta h2{color:#fff}
+.cta p{color:#cfe3f5;margin:0 auto 32px}
+.cta .note{color:#a5c4e0;margin:16px auto 0}
+
+footer{padding:36px 0 110px;font-size:.88rem;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+
+/* Botón flotante */
+.float{position:fixed;right:20px;bottom:20px;z-index:10;box-shadow:0 10px 30px rgba(0,51,102,.3)}
+
+/* ===== Interacción y efectos hover ===== */
+.btn{position:relative;overflow:hidden;isolation:isolate;transition:background .3s,transform .3s cubic-bezier(.4,0,.2,1),box-shadow .3s}
+.btn::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.28) 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s ease}
+.btn.light::after{background:linear-gradient(110deg,transparent 30%,rgba(0,168,232,.18) 50%,transparent 70%)}
+.btn svg{transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
+.btn:active{transform:translateY(0) scale(.97)}
+.btn.float{position:fixed;animation:pulse 2.6s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 10px 30px rgba(0,51,102,.3),0 0 0 0 rgba(0,168,232,.55)}70%{box-shadow:0 10px 30px rgba(0,51,102,.3),0 0 0 16px rgba(0,168,232,0)}100%{box-shadow:0 10px 30px rgba(0,51,102,.3),0 0 0 0 rgba(0,168,232,0)}}
+
+.photo{border-radius:var(--radius);box-shadow:var(--shadow);transition:transform .5s cubic-bezier(.4,0,.2,1),box-shadow .5s}
+.photo .frame{border-radius:var(--radius);overflow:hidden}
+.photo img{box-shadow:none;transition:transform .8s cubic-bezier(.4,0,.2,1)}
+.photo figcaption{transition:transform .4s cubic-bezier(.34,1.56,.64,1),background .3s,color .3s}
+.case{transition:transform .5s cubic-bezier(.4,0,.2,1),box-shadow .5s,border-color .3s}
+.case img{transition:transform .8s cubic-bezier(.4,0,.2,1)}
+
+.checks li{padding:6px 10px;margin:-6px -10px;border-radius:12px;transition:background .3s,transform .3s,color .3s}
+.checks li::before{transition:transform .4s cubic-bezier(.34,1.56,.64,1),background-color .3s}
+.steps li{padding:18px 16px 18px;margin:0 -16px;border-radius:0 0 16px 16px;transition:background .35s,transform .35s,box-shadow .35s,border-color .35s}
+.facts span{transition:transform .3s}
+summary{transition:color .25s,padding-left .25s}
+.head-link{background:linear-gradient(var(--accent),var(--accent)) left bottom/0 2px no-repeat;padding-bottom:2px;transition:background-size .3s,color .3s}
+.brand img{transition:transform .6s cubic-bezier(.34,1.56,.64,1)}
+
+@media (hover:hover){
+  .btn:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(0,51,102,.28)}
+  .btn:hover::after{transform:translateX(120%)}
+  .btn:hover svg{transform:rotate(-12deg) scale(1.15)}
+  .float:hover{animation-play-state:paused}
+  .photo:hover{transform:translateY(-6px);box-shadow:0 30px 60px rgba(0,51,102,.22)}
+  .photo:hover img{transform:scale(1.06)}
+  .photo:hover figcaption{transform:translateY(-4px);background:var(--primary);color:#fff}
+  .case:hover{transform:translateY(-6px);box-shadow:0 24px 50px rgba(0,51,102,.18);border-color:var(--accent)}
+  .case:hover img{transform:scale(1.06)}
+  .checks li:hover{background:var(--soft);transform:translateX(6px);color:var(--text)}
+  .checks li:hover::before{transform:scale(1.2) rotate(-10deg);background-color:var(--primary)}
+  .steps li:hover{background:var(--soft);transform:translateY(-6px);box-shadow:0 16px 36px rgba(0,51,102,.1);border-color:var(--primary)}
+  .facts span:hover{transform:translateY(-3px)}
+  summary:hover{color:var(--accent);padding-left:8px}
+  .head-link:hover{background-size:100% 2px}
+  .brand:hover img{transform:rotate(-18deg) scale(1.08)}
+}
+
+@media (max-width:860px){
+  section{padding:64px 0}
+  .hero .wrap,.two{grid-template-columns:1fr;gap:36px}
+  .steps{grid-template-columns:1fr 1fr}
+  .photo{order:-1;max-width:460px}
+  .head-link{display:none}
+}
+@media (max-width:520px){
+  .steps{grid-template-columns:1fr}
+  .btn{width:100%;justify-content:center}
+  .float{left:20px;right:20px;width:auto}
+  .brand span{font-size:.95rem}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="https://odontologiaciudadjardin.com/"><img src="imagenes/logo.png" alt="" width="44" height="44"><span>Odontología Ciudad Jardín</span></a>
+    <a class="head-link wa" href="#">Escríbenos por WhatsApp</a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Diseño de sonrisa</span>
+      <h1>Carillas cerámicas para una sonrisa natural y armónica</h1>
+      <p class="lead">Diseñamos contigo una sonrisa que se vea natural: color, forma y tamaño pensados para tu rostro. Te explicamos todo antes de empezar, sin compromiso.</p>
+      <a class="btn wa" href="#">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
+        Agenda tu valoración por WhatsApp
+      </a>
+      <p class="note">Respondemos por WhatsApp en horario de atención.</p>
+      <div class="facts">
+        <span><strong>Valoración primero</strong>Diagnóstico personalizado</span>
+        <span><strong>Resultado a tu medida</strong>Color y forma diseñados para ti</span>
+        <span><strong>Larga duración</strong>Con buenos cuidados</span>
+      </div>
+    </div>
+    <figure class="photo">
+      <div class="frame"><img src="imagenes/diseno-de-sonrisa.jpg" alt="Primer plano de una sonrisa con carillas cerámicas" width="960" height="1200" fetchpriority="high"></div>
+      <figcaption>Diseño de sonrisa con carillas cerámicas</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section>
+  <div class="wrap two">
+    <div>
+      <h2>¿Qué son las carillas cerámicas?</h2>
+      <p class="lead">Son láminas muy delgadas de porcelana, hechas a medida, que se pegan a la parte frontal del diente. Imitan la transparencia y el brillo del esmalte natural, por eso el resultado se ve real.</p>
+      <figure class="case">
+        <img src="imagenes/dientes-fracturados.jpg" alt="Sonrisa con un diente frontal fracturado" width="960" height="720" loading="lazy">
+        <figcaption>Un diente fracturado es uno de los casos en los que una carilla puede devolver la forma y la armonía de la sonrisa.</figcaption>
+      </figure>
+    </div>
+    <div>
+      <h3>Pueden ayudarte si tienes</h3>
+      <ul class="checks">
+        <li>Dientes manchados u oscuros que no aclaran con blanqueamiento.</li>
+        <li><span>Dientes pequeños, <strong>fracturados</strong>, desgastados o con bordes irregulares.</span></li>
+        <li>Pequeños espacios entre dientes o ligeras desalineaciones.</li>
+        <li>Dientes con fisuras leves o restauraciones antiguas poco estéticas.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>Cómo es el proceso</h2>
+    <p class="lead">Normalmente se completa en cuatro citas.</p>
+    <ol class="steps">
+      <li><h3>Valoración y preparación</h3><p>Revisamos tu boca, hablamos de lo que quieres cambiar, confirmamos si las carillas son tu mejor opción y preparamos los dientes con anestesia local.</p></li>
+      <li><h3>Diseño de sonrisa (mock-up)</h3><p>Te mostramos cómo quedaría tu sonrisa con una prueba en boca. Ajustamos color, forma y tamaño hasta que lo apruebes.</p></li>
+      <li><h3>Cementación</h3><p>Se prueban, se ajustan y se adhieren tus carillas. Revisamos mordida y comodidad antes de terminar.</p></li>
+      <li><h3>Control</h3><p>Verificamos que todo haya quedado bien, que te sientas cómodo y te explicamos cómo cuidarlas y limpiarlas en casa.</p></li>
+    </ol>
+    <p class="steps-note">El número de citas depende de tu caso: si son una o dos carillas, es posible que necesites menos.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Preguntas frecuentes</h2>
+    <p class="lead">Las dudas que más escuchamos antes de empezar.</p>
+    <div class="faq">
+      <details>
+        <summary>¿Duele el procedimiento?</summary>
+        <p>Se realiza con anestesia local, así que no deberías sentir dolor durante la preparación ni la colocación. Después puede haber algo de sensibilidad pasajera, que suele disminuir en pocos días.</p>
+      </details>
+      <details>
+        <summary>¿Cuánto duran las carillas cerámicas?</summary>
+        <p>Con buena higiene, controles periódicos y cuidado de hábitos como apretar los dientes, pueden durar muchos años; con frecuencia se habla de 10 a 15 años o más. La duración depende de cada persona.</p>
+      </details>
+      <details>
+        <summary>¿Dañan mis dientes?</summary>
+        <p>En muchos casos se retira una capa mínima de esmalte para que la carilla quede bien ubicada. Es un procedimiento que no se puede revertir, por eso lo evaluamos contigo con calma y solo lo recomendamos cuando es la mejor opción.</p>
+      </details>
+      <details>
+        <summary>¿Cuál es la diferencia con las carillas de resina?</summary>
+        <p>La cerámica resiste mejor las manchas, conserva el brillo por más tiempo y tiene un aspecto más natural. La resina suele ser más económica y a veces requiere menos desgaste, pero se pigmenta y desgasta antes. En la valoración te explicamos cuál conviene en tu caso.</p>
+      </details>
+      <details>
+        <summary>¿Cuánto cuestan?</summary>
+        <p>El valor depende de cuántos dientes se van a tratar y de lo que necesite tu caso. Después de la valoración te entregamos un presupuesto claro por escrito.</p>
+      </details>
+      <details>
+        <summary>¿Se manchan o se pueden romper?</summary>
+        <p>La cerámica es muy resistente a las manchas del café, el té o el vino. Es un material duro pero frágil ante golpes fuertes, por eso no se recomienda morder objetos duros. Si apretas los dientes al dormir, te indicaremos una placa protectora.</p>
+      </details>
+      <details>
+        <summary>¿Cómo las cuido?</summary>
+        <p>Igual que tus dientes: cepillado dos o tres veces al día, seda dental y controles con tu odontólogo. Evita usar los dientes para abrir envases o morder cosas duras.</p>
+      </details>
+      <details>
+        <summary>¿Todas las personas pueden usar carillas?</summary>
+        <p>No siempre. Si tienes caries, enfermedad de las encías o desgaste importante por bruxismo, primero hay que tratarlo. Por eso comenzamos con una valoración.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <h2>Resuelve tus dudas con una valoración</h2>
+    <p>Cuéntanos qué te gustaría cambiar de tu sonrisa y te orientamos sobre las opciones que existen para ti.</p>
+    <a class="btn light wa" href="#">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
+      Agenda tu cita por WhatsApp
+    </a>
+    <p class="note">Los resultados varían según cada paciente. Toda indicación se define tras la valoración clínica.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="y">2026</span> Odontología Ciudad Jardín</span>
+    <a href="https://odontologiaciudadjardin.com/">odontologiaciudadjardin.com</a>
+  </div>
+</footer>
+
+<a class="btn float wa" href="#" aria-label="Escribir por WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
+  Agendar por WhatsApp
+</a>
+
+<script>
+  // Numero de WhatsApp de la clinica, el mismo que usa el resto del sitio.
+  var WHATSAPP = "573214655593";
+  var MENSAJE = "Hola, quiero agendar una valoración para carillas cerámicas.";
+  var url = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(MENSAJE);
+  document.querySelectorAll("a.wa").forEach(function(a){ a.href = url; a.target = "_blank"; a.rel = "noopener"; });
+  document.getElementById("y").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
