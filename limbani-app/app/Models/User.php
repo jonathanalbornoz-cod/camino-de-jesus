@@ -50,6 +50,14 @@ class User extends Authenticatable
     }
 
     /**
+     * Verificar si el usuario es el CEO.
+     */
+    public function isCeo(): bool
+    {
+        return $this->role === self::ROLE_CEO;
+    }
+
+    /**
      * The attributes that should be hidden for serialization.
      *
      * @var list<string>

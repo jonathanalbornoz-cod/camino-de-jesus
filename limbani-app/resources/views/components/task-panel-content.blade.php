@@ -30,12 +30,17 @@
                 <i class="fas fa-check-circle"></i><span x-text="currentTask.is_completed ? 'Finalizada' : 'Marcar Finalizada'"></span>
             </button>
             
-            <template x-if="{{ in_array($currentAuthUser->role, ['admin', 'ceo', 'rrhh', 'contabilidad']) ? 'true' : 'false' }} || currentTask.assigned_by == {{ Auth::id() }}">
+            <template x-if="{{ $currentAuthUser->isCeo() ? 'true' : 'false' }}">
                 <button @click="currentTask.is_approved = !currentTask.is_approved; updateTask().then(() => window.location.reload())"
                         class="flex items-center gap-2 px-3 py-1.5 rounded-lg border transition-all text-[10px] font-bold uppercase tracking-widest"
                         :class="currentTask.is_approved ? 'bg-orange-500 text-black border-orange-600' : 'bg-white/5 border-white/10 text-gray-400 hover:text-white'">
                     <i class="fas fa-award"></i><span x-text="currentTask.is_approved ? 'Aprobada' : 'Aprobar'"></span>
                 </button>
+            </template>
+            <template x-if="!{{ $currentAuthUser->isCeo() ? 'true' : 'false' }} && currentTask.is_approved">
+                <div class="flex items-center gap-2 px-3 py-1.5 rounded-lg border bg-orange-500/10 border-orange-500/30 text-orange-500 text-[10px] font-bold uppercase tracking-widest">
+                    <i class="fas fa-award"></i><span>Aprobada por CEO</span>
+                </div>
             </template>
 
             <div class="text-[10px] font-semibold text-gray-500 uppercase tracking-wider flex items-center gap-1">
@@ -148,8 +153,11 @@
                                    class="bg-white dark:bg-[#1a1a1a] border border-gray-200 dark:border-white/10 rounded-lg pl-8 pr-2 py-1 text-sm text-gray-700 dark:text-gray-300 focus:ring-1 focus:ring-orange-500 outline-none cursor-pointer hover:text-black dark:hover:text-white transition-colors">
                         </div>
                     </template>
-                    <template x-if="currentTask.due_date && currentTask.team_member_id">
+                    <template x-if="!currentTask.is_completed && currentTask.due_date && currentTask.team_member_id">
                         <p class="text-[10px] font-bold uppercase tracking-wider" :class="new Date(currentTask.due_date) < new Date() ? 'text-red-500' : 'text-green-500'"><i class="fas fa-clock mr-1"></i> <span x-text="getRemainingTime(currentTask.due_date)"></span></p>
+                    </template>
+                    <template x-if="currentTask.is_completed && currentTask.due_diff_label">
+                        <p class="text-[10px] font-bold uppercase tracking-wider" :class="currentTask.due_diff_days > 0 ? 'text-red-500' : (currentTask.due_diff_days < 0 ? 'text-green-500' : 'text-gray-400')"><i class="fas fa-flag-checkered mr-1"></i> <span x-text="currentTask.due_diff_label"></span></p>
                     </template>
                 </div>
             </div>

@@ -27,13 +27,20 @@ class TaskCompleted extends Notification
 
     public function toArray($notifiable)
     {
+        $message = "{$this->completedBy->name} finalizó la tarea: {$this->subtask->title}. Revísala y apruébala.";
+        if ($diffLabel = $this->subtask->due_diff_label) {
+            $message .= " ({$diffLabel})";
+        }
+
         return [
             'type' => 'task_completed',
             'subtask_id' => $this->subtask->id,
             'title' => $this->subtask->title,
             'project_name' => $this->subtask->task->project->name ?? 'Sin proyecto',
             'completed_by_name' => $this->completedBy->name,
-            'message' => "{$this->completedBy->name} finalizó la tarea: {$this->subtask->title}. Revísala y apruébala.",
+            'due_diff_days' => $this->subtask->due_diff_days,
+            'due_diff_label' => $this->subtask->due_diff_label,
+            'message' => $message,
             'link' => route('projects.show', $this->subtask->task->project_id) . "?task_id=" . $this->subtask->id
         ];
     }
