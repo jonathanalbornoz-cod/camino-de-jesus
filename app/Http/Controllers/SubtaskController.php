@@ -48,11 +48,15 @@ class SubtaskController extends Controller
         $wasCompleted = $subtask->is_completed;
         if ($request->has('is_completed')) {
             $data['is_completed'] = filter_var($request->is_completed, FILTER_VALIDATE_BOOLEAN);
+            if ($data['is_completed'] && !$wasCompleted) {
+                $data['completed_at'] = now();
+            } elseif (!$data['is_completed'] && $wasCompleted) {
+                $data['completed_at'] = null;
+            }
         }
 
-        // Puede aprobar un rol de gestión, o quien asignó la tarea.
-        $canApprove = in_array(auth()->user()->role, ['admin', 'ceo', 'rrhh', 'contabilidad'])
-            || ($subtask->assigned_by && (int) $subtask->assigned_by === auth()->id());
+        // Solo el CEO puede aprobar tareas.
+        $canApprove = auth()->user()->isCeo();
         if ($request->has('is_approved') && $canApprove) {
             $data['is_approved'] = filter_var($request->is_approved, FILTER_VALIDATE_BOOLEAN);
             if ($data['is_approved'] && !$subtask->is_approved) {
@@ -98,8 +102,9 @@ class SubtaskController extends Controller
             );
         }
 
-        // Notificar cuando se marca como finalizada: a quien asignó la tarea y a todos los
-        // demás usuarios del sistema (quien realiza la acción no se notifica a sí mismo).
+        // Notificar cuando se marca como finalizada: a quien asignó la tarea, siempre al CEO
+        // (quien debe aprobarla) y a todos los demás usuarios del sistema (quien realiza la
+        // acción no se notifica a sí mismo).
         if (($data['is_completed'] ?? false) && !$wasCompleted) {
             $alreadyNotified = [auth()->id()];
 
@@ -109,6 +114,12 @@ class SubtaskController extends Controller
                     $assigner->notify(new TaskCompleted($subtask, auth()->user()));
                     $alreadyNotified[] = $assigner->id;
                 }
+            }
+
+            $ceoUsers = User::where('role', User::ROLE_CEO)->whereNotIn('id', $alreadyNotified)->get();
+            if ($ceoUsers->isNotEmpty()) {
+                \Illuminate\Support\Facades\Notification::send($ceoUsers, new TaskCompleted($subtask, auth()->user()));
+                $alreadyNotified = array_merge($alreadyNotified, $ceoUsers->pluck('id')->all());
             }
 
             \Illuminate\Support\Facades\Notification::send(
