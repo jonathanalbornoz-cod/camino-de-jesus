@@ -95,6 +95,19 @@
                     </a>
                 </div>
 
+                @if(Auth::user()->canManageSections())
+                <div class="space-y-1">
+                    <a href="{{ route('brief-submissions.index') }}" class="flex items-center px-4 py-2 text-sm font-medium rounded-xl transition-all {{ request()->routeIs('brief-submissions.*') ? 'text-orange-500 bg-orange-500/5 shadow-sm' : 'text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-white/5 hover:text-gray-900 dark:hover:text-white' }}">
+                        <i class="fas fa-inbox w-6 text-center mr-2 opacity-70 {{ request()->routeIs('brief-submissions.*') ? 'text-orange-500 opacity-100' : '' }}"></i>
+                        <span class="flex-1">Briefs Recibidos</span>
+                        @php $pendingBriefsCount = \App\Models\BriefSubmission::where('status', 'pendiente')->count(); @endphp
+                        @if($pendingBriefsCount > 0)
+                            <span class="px-1.5 py-0.5 rounded-full text-[9px] font-black bg-orange-500 text-white">{{ $pendingBriefsCount }}</span>
+                        @endif
+                    </a>
+                </div>
+                @endif
+
                 @php
                     $allProjects = \App\Models\Project::with('tasks.subtasks')->orderBy('position')->get();
 
