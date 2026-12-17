@@ -12,6 +12,8 @@ use App\Http\Controllers\AttachmentController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\MyTasksController;
 use App\Http\Controllers\PublicBriefController;
+use App\Http\Controllers\PublicBriefSubmissionController;
+use App\Http\Controllers\BriefSubmissionController;
 
 
 Route::get('/', function () {
@@ -21,6 +23,10 @@ Route::get('/', function () {
 // Brief público: el cliente lo llena por medio de un enlace, sin iniciar sesión.
 Route::get('/brief/{token}', [PublicBriefController::class, 'edit'])->name('briefs.public.edit');
 Route::put('/brief/{token}', [PublicBriefController::class, 'update'])->name('briefs.public.update');
+
+// Envío de brief público desde la página de inicio de sesión, sin necesidad de proyecto ni cuenta.
+Route::get('/enviar-brief', [PublicBriefSubmissionController::class, 'create'])->name('brief-submissions.public.create');
+Route::post('/enviar-brief', [PublicBriefSubmissionController::class, 'store'])->name('brief-submissions.public.store');
 
 Route::get('/dashboard', [ProjectController::class, 'index'])
     ->middleware(['auth', 'verified'])
@@ -110,6 +116,11 @@ Route::middleware('auth')->group(function () {
     Route::get('/projects/{project}/brief/download', [\App\Http\Controllers\BriefController::class, 'download'])->name('briefs.download');
     Route::get('/projects/{project}/brief/status', [\App\Http\Controllers\BriefController::class, 'status'])->name('briefs.status');
     Route::post('/projects/{project}/brief/ai-suggestions', [\App\Http\Controllers\BriefAIController::class, 'getSuggestions'])->name('briefs.ai-suggestions');
+
+    // Briefs recibidos desde el formulario público (sin proyecto asociado)
+    Route::get('/briefs-recibidos', [BriefSubmissionController::class, 'index'])->name('brief-submissions.index');
+    Route::get('/briefs-recibidos/{briefSubmission}', [BriefSubmissionController::class, 'show'])->name('brief-submissions.show');
+    Route::post('/briefs-recibidos/{briefSubmission}/archivar', [BriefSubmissionController::class, 'archive'])->name('brief-submissions.archive');
 
     // Rutas de Cuentas de Cobro
     Route::get('/billing', [\App\Http\Controllers\BillingController::class, 'index'])->name('billing.index');
