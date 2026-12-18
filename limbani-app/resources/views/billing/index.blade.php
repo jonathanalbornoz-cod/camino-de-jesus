@@ -1,7 +1,7 @@
 @extends('layouts.asana')
 
 @section('content')
-<div class="max-w-[1600px] mx-auto px-8 py-12" x-data="billingHandler()">
+<div class="max-w-[1600px] mx-auto px-8 py-12" x-data="billingHandler()" x-init="updateTaskLists()">
     
     <div class="mb-12 border-b border-gray-200 dark:border-white/5 pb-8 flex flex-col md:flex-row md:items-end justify-between gap-6">
         <div>
@@ -67,7 +67,9 @@
                                        data-due="{{ $task->due_date ? $task->due_date->format('d/m/Y') : '--' }}"
                                        data-status="{{ $isLate ? 'Vencida' : ($task->is_approved ? 'Aprobada' : ($task->is_completed ? 'En Revisión' : 'Pendiente')) }}"
                                        data-late="{{ $isLate ? 'true' : 'false' }}"
+                                       data-value="{{ $taskValues[$task->id] ?? 0 }}"
                                        {{ $isLate ? 'checked onclick=return&nbsp;false;' : '' }}
+                                       @change="updateTaskLists()"
                                        class="w-4 h-4 border-gray-600 rounded bg-transparent checked:bg-orange-500 focus:ring-0">
                             </div>
 
@@ -86,6 +88,7 @@
                                 @else
                                     <span class="px-2 py-0.5 rounded bg-yellow-500/5 text-yellow-600 text-[7px] font-bold uppercase tracking-widest border border-yellow-500/10">Pendiente</span>
                                 @endif
+                                <span class="text-[9px] text-orange-400 font-bold">$ {{ number_format($taskValues[$task->id] ?? 0, 0) }}</span>
                             </div>
                         </label>
                         @endforeach
@@ -93,8 +96,11 @@
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-6 border-t border-white/5">
                         <div class="space-y-2">
-                            <label class="text-[10px] font-bold text-gray-500 uppercase tracking-widest">Valor Total a Cobrar ($)</label>
-                            <input type="number" name="amount" x-model="amount" required step="0.01" placeholder="0.00" class="w-full bg-gray-50 dark:bg-[#111] border border-gray-200 dark:border-white/10 rounded-xl p-4 text-sm text-gray-900 dark:text-white focus:ring-1 focus:ring-orange-500 outline-none">
+                            <label class="text-[10px] font-bold text-gray-500 uppercase tracking-widest">Valor Calculado (según sueldo mensual)</label>
+                            <div class="w-full bg-gray-50 dark:bg-[#111] border border-gray-200 dark:border-white/10 rounded-xl p-4 text-sm text-gray-900 dark:text-white">
+                                $<span x-text="new Intl.NumberFormat('es-CO').format(amount || 0)"></span>
+                            </div>
+                            <p class="text-[9px] text-gray-500 italic">Se calcula repartiendo tu sueldo mensual entre las tareas de cada mes.</p>
                         </div>
                         <div class="space-y-2">
                             <label class="text-[10px] font-bold text-gray-500 uppercase tracking-widest">Concepto / Notas</label>
@@ -458,14 +464,15 @@
                         assigned: el.getAttribute('data-assigned'),
                         due: el.getAttribute('data-due'),
                         status: el.getAttribute('data-status'),
-                        isLate: el.getAttribute('data-late') === 'true'
+                        isLate: el.getAttribute('data-late') === 'true',
+                        value: parseFloat(el.getAttribute('data-value')) || 0
                     };
 
                     if (el.checked) {
                         selected.push(taskData);
                     }
                 });
-                
+
                 this.unselectedTasks = checkboxes
                     .filter(el => !el.checked)
                     .map(el => ({
@@ -476,6 +483,7 @@
                     }));
 
                 this.selectedTasks = [...selected];
+                this.amount = this.selectedTasks.reduce((sum, t) => sum + t.value, 0);
                 console.log("Selected Tasks count:", this.selectedTasks.length);
             },
 
