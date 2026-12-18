@@ -4,12 +4,19 @@ namespace App\Http\Controllers;
 
 use App\Models\Subtask;
 use App\Models\Billing;
+use App\Models\User;
+use App\Notifications\BillingProcessUpdated;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Notification;
 use Carbon\Carbon;
 
 class BillingController extends Controller
 {
+    // Correos que deben enterarse de todo el proceso de cuentas de cobro
+    // (creación y cambios de estado), tengan o no cuenta de usuario propia.
+    private const NOTIFY_EMAILS = ['admon.injoe@gmail.com', 'direcciongeneral@injoeagencia.com'];
+
     public function index()
     {
         $user = Auth::user();
@@ -25,7 +32,7 @@ class BillingController extends Controller
             // Tareas asignadas:
             // 1. "levantar requerimientos" -> is_completed: true, is_approved: true
             // 2. "Diseño" -> is_completed: true, is_approved: true
-            
+
             // Traemos TODAS las tareas no facturadas para que Samuel las vea,
             // pero en la vista bloquearemos las que no estén aprobadas.
             $availableTasks = Subtask::where('team_member_id', $teamMemberId)
@@ -35,12 +42,50 @@ class BillingController extends Controller
                 ->orderBy('is_completed', 'desc')
                 ->get();
 
-            return view('billing.index', compact('billings', 'availableTasks'));
+            $taskValues = $teamMember
+                ? $this->distributeSalaryByMonth($teamMemberId, (float) $teamMember->salary)
+                : [];
+
+            return view('billing.index', compact('billings', 'availableTasks', 'taskValues'));
         }
 
         // Para administradores, ver todas las cuentas de cobro
         $billings = Billing::with('teamMember')->latest()->get();
         return view('billing.index', compact('billings'));
+    }
+
+    /**
+     * Reparte el sueldo mensual del colaborador de forma proporcional entre
+     * todas sus tareas de cada mes (según fecha de vencimiento, o de creación
+     * si no tiene). Devuelve un mapa [subtask_id => valor].
+     */
+    private function distributeSalaryByMonth(int $teamMemberId, float $salary): array
+    {
+        $groups = Subtask::where('team_member_id', $teamMemberId)
+            ->get()
+            ->groupBy(function ($task) {
+                $date = $task->due_date ?? $task->created_at;
+                return $date->format('Y-m');
+            });
+
+        $values = [];
+        foreach ($groups as $tasks) {
+            $count = $tasks->count();
+            $perTask = $count > 0 ? round($salary / $count, 2) : 0;
+            foreach ($tasks as $task) {
+                $values[$task->id] = $perTask;
+            }
+        }
+
+        return $values;
+    }
+
+    private function notifyBillingTeam(Billing $billing, string $event): void
+    {
+        $recipients = User::whereIn('email', self::NOTIFY_EMAILS)->get();
+        if ($recipients->isNotEmpty()) {
+            Notification::send($recipients, new BillingProcessUpdated($billing, $event));
+        }
     }
 
     public function store(Request $request)
@@ -53,10 +98,18 @@ class BillingController extends Controller
         $taskIds = $request->input('task_ids', []);
         if (empty($taskIds)) return back()->with('error', 'Debes seleccionar al menos una tarea.');
 
-        $amount = $request->input('amount', 0);
+        // El monto se calcula siempre en el servidor, repartiendo el sueldo
+        // mensual del colaborador entre sus tareas del mes (nunca se confía
+        // en un monto escrito a mano).
+        $taskValues = $this->distributeSalaryByMonth($teamMember->id, (float) $teamMember->salary);
+        $amount = 0;
+        foreach ($taskIds as $id) {
+            $amount += $taskValues[$id] ?? 0;
+        }
+
         $tasks = Subtask::whereIn('id', $taskIds)->get();
         $totalTasksCount = $tasks->count();
-        
+
         $lateTasksCount = 0;
         foreach ($tasks as $task) {
             if ($task->due_date && $task->due_date->isPast() && !$task->is_completed) {
@@ -67,7 +120,7 @@ class BillingController extends Controller
         // El descuento es proporcional: (tareas vencidas / total tareas) * monto total
         $discount = $totalTasksCount > 0 ? ($amount * ($lateTasksCount / $totalTasksCount)) : 0;
 
-        Billing::create([
+        $billing = Billing::create([
             'team_member_id' => $teamMember->id,
             'reference' => 'CC-' . Carbon::now()->format('Ym') . '-' . strtoupper(substr(uniqid(), -4)),
             'subtotal' => $amount,
@@ -79,6 +132,8 @@ class BillingController extends Controller
             'billed_at' => Carbon::now(),
         ]);
 
+        $this->notifyBillingTeam($billing, 'created');
+
         return redirect()->route('billing.index')->with('success', 'Cuenta de cobro generada correctamente.');
     }
 
@@ -88,7 +143,11 @@ class BillingController extends Controller
             return back()->with('error', 'No tienes permisos.');
         }
 
+        $request->validate(['status' => 'required|in:pending,approved,paid,rejected']);
+
         $billing->update(['status' => $request->status]);
+        $this->notifyBillingTeam($billing, 'status_changed');
+
         return back()->with('success', 'Estado actualizado.');
     }
 
