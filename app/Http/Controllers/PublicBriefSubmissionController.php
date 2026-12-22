@@ -22,7 +22,7 @@ class PublicBriefSubmissionController extends Controller
             'company_name' => 'nullable|string|max:255',
             'email' => 'required|email|max:255',
             'phone' => 'nullable|string|max:50',
-            'message' => 'required|string|max:5000',
+            'answers' => 'nullable|array',
             'attachments' => 'nullable|array|max:10',
             'attachments.*' => 'file|max:10240|mimes:jpg,jpeg,png,gif,webp,pdf,doc,docx,xls,xlsx',
         ]);
@@ -32,7 +32,8 @@ class PublicBriefSubmissionController extends Controller
             'company_name' => $validated['company_name'] ?? null,
             'email' => $validated['email'],
             'phone' => $validated['phone'] ?? null,
-            'message' => $validated['message'],
+            'message' => '',
+            'answers' => $validated['answers'] ?? null,
         ]);
 
         foreach ($request->file('attachments', []) as $file) {

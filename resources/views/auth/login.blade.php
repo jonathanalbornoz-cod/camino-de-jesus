@@ -1,14 +1,4 @@
 <x-guest-layout>
-    <!-- Pestañas -->
-    <div class="flex gap-2 mb-6 bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-2xl p-1.5">
-        <span class="flex-1 text-center py-2.5 rounded-xl text-xs font-bold uppercase tracking-widest bg-orange-600 text-white shadow-lg shadow-orange-900/20">
-            Iniciar Sesión
-        </span>
-        <a href="{{ route('brief-submissions.public.create') }}" class="flex-1 text-center py-2.5 rounded-xl text-xs font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors">
-            Enviar tu Brief
-        </a>
-    </div>
-
     <!-- Session Status -->
     @if (session('status'))
         <div class="mb-4 font-medium text-sm text-green-600 dark:text-green-400">

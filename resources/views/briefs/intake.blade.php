@@ -24,16 +24,6 @@
             </a>
 
             <div class="w-full max-w-2xl">
-                <!-- Pestañas -->
-                <div class="flex gap-2 mb-4 bg-white/5 border border-white/10 rounded-2xl p-1.5">
-                    <a href="{{ route('login') }}" class="flex-1 text-center py-2.5 rounded-xl text-xs font-bold uppercase tracking-widest text-gray-400 hover:text-white transition-colors">
-                        Iniciar Sesión
-                    </a>
-                    <span class="flex-1 text-center py-2.5 rounded-xl text-xs font-bold uppercase tracking-widest bg-orange-600 text-white shadow-lg shadow-orange-900/20">
-                        Enviar tu Brief
-                    </span>
-                </div>
-
                 <div class="w-full px-6 py-8 sm:px-10 sm:py-10 bg-white/5 backdrop-blur-md border border-white/10 shadow-2xl overflow-hidden rounded-3xl">
                     <div class="mb-8">
                         <h2 class="text-2xl font-bold text-white">Cuéntanos sobre tu proyecto</h2>
@@ -79,12 +69,80 @@
                             </div>
                         </div>
 
-                        <div class="space-y-2">
-                            <label for="message" class="text-[10px] font-bold text-gray-500 uppercase tracking-widest">Cuéntanos tu brief *</label>
-                            <textarea id="message" name="message" rows="6" required
-                                      placeholder="Objetivo, tipo de contenido, fechas importantes, referencias, lo que necesitemos saber para empezar..."
-                                      class="w-full bg-gray-50 dark:bg-[#111] border border-gray-200 dark:border-white/10 rounded-xl p-4 text-sm text-gray-900 dark:text-white focus:ring-1 focus:ring-orange-500 outline-none resize-none @error('message') border-red-500 @enderror">{{ old('message') }}</textarea>
-                            @error('message') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                        <div class="space-y-6 pt-2 border-t border-white/10">
+                            <p class="text-xs text-gray-400 pt-6">Cuéntanos sobre el mes que viene para tu marca. Entre más detalle nos compartas, mejor podremos planificar el contenido y la estrategia contigo.</p>
+
+                            @foreach(\App\Models\Brief::sections() as $section)
+                                <div class="bg-black/20 border border-white/10 rounded-2xl p-5 space-y-5">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-8 h-8 rounded-lg bg-orange-500/10 text-orange-500 flex items-center justify-center text-xs">
+                                            <i class="{{ $section['icon'] }}"></i>
+                                        </div>
+                                        <h3 class="text-sm font-bold text-white">{{ $section['title'] }}</h3>
+                                    </div>
+
+                                    @foreach($section['qs'] as $key => $label)
+                                        <div class="space-y-2">
+                                            <label class="text-[10px] font-bold text-gray-500 uppercase tracking-widest">{{ $label }}</label>
+
+                                            @if($key === 'q3')
+                                                <select name="answers[q3]" class="w-full bg-gray-50 dark:bg-[#111] border border-gray-200 dark:border-white/10 rounded-xl p-4 text-sm text-gray-900 dark:text-white focus:ring-1 focus:ring-orange-500 outline-none">
+                                                    <option value="">-- Selecciona --</option>
+                                                    <option value="leads" {{ old('answers.q3') == 'leads' ? 'selected' : '' }}>Generar más clientes potenciales</option>
+                                                    <option value="ventas" {{ old('answers.q3') == 'ventas' ? 'selected' : '' }}>Aumentar ventas</option>
+                                                    <option value="branding" {{ old('answers.q3') == 'branding' ? 'selected' : '' }}>Posicionar marca</option>
+                                                    <option value="lanzamiento" {{ old('answers.q3') == 'lanzamiento' ? 'selected' : '' }}>Lanzar producto</option>
+                                                    <option value="comunidad" {{ old('answers.q3') == 'comunidad' ? 'selected' : '' }}>Fortalecer comunidad</option>
+                                                </select>
+
+                                            @elseif($key === 'q11')
+                                                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                                                    @foreach([
+                                                        ['id' => 'edu', 'label' => 'Educativo'],
+                                                        ['id' => 'promo', 'label' => 'Promocional'],
+                                                        ['id' => 'testi', 'label' => 'Testimonios'],
+                                                        ['id' => 'bts', 'label' => 'Detrás de Escena'],
+                                                        ['id' => 'demo', 'label' => 'Demostración'],
+                                                    ] as $type)
+                                                        <label class="flex items-center gap-2 p-3 rounded-xl border border-white/10 text-xs text-gray-300 cursor-pointer hover:border-orange-500/50">
+                                                            <input type="checkbox" name="answers[q11][]" value="{{ $type['id'] }}" class="rounded text-orange-500 focus:ring-orange-500 bg-transparent">
+                                                            {{ $type['label'] }}
+                                                        </label>
+                                                    @endforeach
+                                                </div>
+
+                                            @elseif($key === 'q14')
+                                                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                                                    @foreach(['Fotografías', 'Videos', 'Testimonios', 'Otro'] as $recurso)
+                                                        <label class="flex items-center gap-2 p-3 rounded-xl border border-white/10 text-xs text-gray-300 cursor-pointer hover:border-orange-500/50">
+                                                            <input type="checkbox" name="answers[q14][]" value="{{ $recurso }}" class="rounded text-orange-500 focus:ring-orange-500 bg-transparent">
+                                                            {{ $recurso }}
+                                                        </label>
+                                                    @endforeach
+                                                </div>
+
+                                            @elseif($key === 'q16')
+                                                <div class="flex gap-3">
+                                                    <label class="flex-1 flex items-center justify-center gap-2 p-3 rounded-xl border border-white/10 text-sm font-bold text-gray-300 cursor-pointer has-[:checked]:bg-orange-500 has-[:checked]:border-orange-500 has-[:checked]:text-white">
+                                                        <input type="radio" name="answers[q16]" value="si" class="hidden"> SÍ
+                                                    </label>
+                                                    <label class="flex-1 flex items-center justify-center gap-2 p-3 rounded-xl border border-white/10 text-sm font-bold text-gray-300 cursor-pointer has-[:checked]:bg-gray-700 has-[:checked]:border-gray-700 has-[:checked]:text-white">
+                                                        <input type="radio" name="answers[q16]" value="no" class="hidden"> NO
+                                                    </label>
+                                                </div>
+
+                                            @elseif($key === 'q17')
+                                                <input type="number" step="0.01" name="answers[q17]" value="{{ old('answers.q17') }}" placeholder="0.00"
+                                                       class="w-full bg-gray-50 dark:bg-[#111] border border-gray-200 dark:border-white/10 rounded-xl p-4 text-sm text-gray-900 dark:text-white focus:ring-1 focus:ring-orange-500 outline-none">
+
+                                            @else
+                                                <textarea name="answers[{{ $key }}]" rows="3"
+                                                          class="w-full bg-gray-50 dark:bg-[#111] border border-gray-200 dark:border-white/10 rounded-xl p-4 text-sm text-gray-900 dark:text-white focus:ring-1 focus:ring-orange-500 outline-none resize-none">{{ old("answers.$key") }}</textarea>
+                                            @endif
+                                        </div>
+                                    @endforeach
+                                </div>
+                            @endforeach
                         </div>
 
                         <div class="space-y-2">

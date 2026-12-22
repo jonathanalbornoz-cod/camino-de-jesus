@@ -31,7 +31,7 @@
                             <span class="text-gray-500 dark:text-gray-400 text-sm truncate">— {{ $submission->company_name }}</span>
                         @endif
                     </div>
-                    <p class="text-sm text-gray-500 dark:text-gray-400 mt-1 truncate">{{ $submission->message }}</p>
+                    <p class="text-sm text-gray-500 dark:text-gray-400 mt-1 truncate">{{ $submission->message ?: (collect($submission->answers ?? [])->first(fn($a) => is_string($a) && trim($a) !== '') ?: 'Brief detallado (ver respuestas completas)') }}</p>
                     <div class="flex items-center gap-3 mt-2 text-[11px] text-gray-400">
                         <span><i class="fas fa-envelope mr-1"></i>{{ $submission->email }}</span>
                         @if ($submission->attachments_count > 0)

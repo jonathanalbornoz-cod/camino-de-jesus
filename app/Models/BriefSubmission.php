@@ -15,6 +15,7 @@ class BriefSubmission extends Model
         'email',
         'phone',
         'message',
+        'answers',
         'status',
         'reviewed_by',
         'reviewed_at',
@@ -22,6 +23,7 @@ class BriefSubmission extends Model
 
     protected $casts = [
         'reviewed_at' => 'datetime',
+        'answers' => 'array',
     ];
 
     public function attachments()
