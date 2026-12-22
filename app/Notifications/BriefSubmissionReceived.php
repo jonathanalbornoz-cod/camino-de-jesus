@@ -4,11 +4,15 @@ namespace App\Notifications;
 
 use App\Models\BriefSubmission;
 use Illuminate\Bus\Queueable;
+use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 
 class BriefSubmissionReceived extends Notification
 {
     use Queueable;
+
+    // Además de la notificación interna, este correo recibe todo brief por email.
+    private const MAIL_RECIPIENT = 'direcciongeneral@injoeagencia.com';
 
     protected $submission;
 
@@ -19,7 +23,35 @@ class BriefSubmissionReceived extends Notification
 
     public function via($notifiable)
     {
-        return ['database'];
+        $channels = ['database'];
+
+        if ($notifiable->email === self::MAIL_RECIPIENT) {
+            $channels[] = 'mail';
+        }
+
+        return $channels;
+    }
+
+    public function toMail($notifiable)
+    {
+        $who = $this->submission->client_name;
+        if ($this->submission->company_name) {
+            $who .= " ({$this->submission->company_name})";
+        }
+
+        $mail = (new MailMessage)
+            ->subject("Nuevo brief recibido: {$who}")
+            ->greeting('Nuevo brief recibido')
+            ->line("Cliente: {$who}")
+            ->line("Correo: {$this->submission->email}");
+
+        if ($this->submission->phone) {
+            $mail->line("Teléfono: {$this->submission->phone}");
+        }
+
+        return $mail
+            ->line('Entra a Limbani para ver las respuestas completas y los archivos adjuntos.')
+            ->action('Ver brief completo', route('brief-submissions.show', $this->submission->id));
     }
 
     public function toArray($notifiable)
