@@ -50,10 +50,37 @@
             @endif
         </div>
 
-        <div class="mb-8">
-            <h3 class="text-xs font-bold text-gray-500 uppercase tracking-widest mb-2">Brief</h3>
-            <p class="text-gray-700 dark:text-gray-300 whitespace-pre-line leading-relaxed">{{ $submission->message }}</p>
-        </div>
+        @if ($submission->answers)
+            <div class="mb-8 space-y-6">
+                <h3 class="text-xs font-bold text-gray-500 uppercase tracking-widest">Brief</h3>
+                @foreach (\App\Models\Brief::sections() as $section)
+                    @php
+                        $hasContent = collect($section['qs'])->keys()->contains(fn($key) => !empty($submission->answers[$key] ?? null));
+                    @endphp
+                    @if ($hasContent)
+                        <div>
+                            <h4 class="text-[11px] font-black text-orange-500 uppercase tracking-widest mb-3">{{ $section['title'] }}</h4>
+                            <div class="space-y-3">
+                                @foreach ($section['qs'] as $key => $label)
+                                    @php $answer = $submission->answers[$key] ?? null; @endphp
+                                    @if (!empty($answer))
+                                        <div>
+                                            <p class="text-[10px] font-semibold text-gray-500 uppercase tracking-wide">{{ $label }}</p>
+                                            <p class="text-sm text-gray-700 dark:text-gray-300 whitespace-pre-line">{{ is_array($answer) ? implode(', ', $answer) : $answer }}</p>
+                                        </div>
+                                    @endif
+                                @endforeach
+                            </div>
+                        </div>
+                    @endif
+                @endforeach
+            </div>
+        @elseif ($submission->message)
+            <div class="mb-8">
+                <h3 class="text-xs font-bold text-gray-500 uppercase tracking-widest mb-2">Brief</h3>
+                <p class="text-gray-700 dark:text-gray-300 whitespace-pre-line leading-relaxed">{{ $submission->message }}</p>
+            </div>
+        @endif
 
         @if ($submission->attachments->count() > 0)
             <div>
