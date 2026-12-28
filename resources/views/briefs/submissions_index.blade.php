@@ -7,6 +7,20 @@
         <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Briefs enviados por clientes desde el formulario público, sin necesidad de proyecto previo.</p>
     </div>
 
+    <div x-data="{ linkCopied: false }" class="mb-8 p-5 rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/5">
+        <label class="text-[10px] font-bold text-gray-500 uppercase tracking-widest">Link para que tus clientes envíen su brief</label>
+        <div class="flex items-center gap-2 mt-2">
+            <input type="text" readonly value="{{ url('/enviar-brief') }}"
+                   class="flex-1 bg-gray-50 dark:bg-[#111] border border-gray-200 dark:border-white/10 rounded-xl px-4 py-2.5 text-sm text-gray-900 dark:text-white outline-none">
+            <button type="button"
+                    @click="navigator.clipboard.writeText('{{ url('/enviar-brief') }}'); linkCopied = true; setTimeout(() => linkCopied = false, 2000)"
+                    class="shrink-0 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-orange-500/10 border border-orange-500/20 text-orange-500 text-[10px] font-bold uppercase tracking-widest hover:bg-orange-500/20 transition-colors">
+                <i class="fas" :class="linkCopied ? 'fa-check' : 'fa-link'"></i>
+                <span x-text="linkCopied ? '¡Copiado!' : 'Copiar enlace'"></span>
+            </button>
+        </div>
+    </div>
+
     @if (session('success'))
         <div class="mb-6 p-4 rounded-xl bg-green-500/10 border border-green-500/30 text-green-600 dark:text-green-400 text-sm font-medium">
             {{ session('success') }}
