@@ -67,6 +67,18 @@
                                        class="w-full bg-gray-50 dark:bg-[#111] border border-gray-200 dark:border-white/10 rounded-xl p-4 text-sm text-gray-900 dark:text-white focus:ring-1 focus:ring-orange-500 outline-none @error('phone') border-red-500 @enderror">
                                 @error('phone') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
                             </div>
+
+                            <div class="space-y-2 sm:col-span-2">
+                                <label for="project_id" class="text-[10px] font-bold text-gray-500 uppercase tracking-widest">¿Para cuál proyecto es este brief?</label>
+                                <select id="project_id" name="project_id"
+                                        class="w-full bg-gray-50 dark:bg-[#111] border border-gray-200 dark:border-white/10 rounded-xl p-4 text-sm text-gray-900 dark:text-white focus:ring-1 focus:ring-orange-500 outline-none @error('project_id') border-red-500 @enderror">
+                                    <option value="">-- No sé / soy cliente nuevo --</option>
+                                    @foreach($projects as $project)
+                                        <option value="{{ $project->id }}" {{ (string) old('project_id') === (string) $project->id ? 'selected' : '' }}>{{ $project->name }}</option>
+                                    @endforeach
+                                </select>
+                                @error('project_id') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                            </div>
                         </div>
 
                         <div class="space-y-6 pt-2 border-t border-white/10">
